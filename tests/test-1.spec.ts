@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://nqa1.myactivehealth.com/wellbeing/');
+  await page.getByTestId('signInButtonViaText').click();
+  await page.getByRole('textbox', { name: 'Mobile Phone Number' }).click();
+  await page.getByRole('textbox', { name: 'Mobile Phone Number' }).fill('2129840339');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('textbox', { name: 'Verification Code' }).click();
+  await page.getByRole('textbox', { name: 'Verification Code' }).fill('502832');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('textbox', { name: 'Month' }).click();
+  await page.getByRole('textbox', { name: 'Month' }).fill('14');
+  await page.getByRole('textbox', { name: 'Day' }).fill('11');
+  await page.getByRole('textbox', { name: 'Year' }).fill('2000');
+  await page.getByTestId('continueButton').click();
+  await page.getByRole('textbox', { name: 'Month' }).click();
+  await page.getByRole('textbox', { name: 'Month' }).press('ArrowRight');
+  await page.getByRole('textbox', { name: 'Month' }).fill('11');
+  await page.getByRole('textbox', { name: 'Day' }).fill('14');
+  await page.getByTestId('continueButton').click();
+  await page.getByTestId('skipnow').click();
+  await page.getByRole('button', { name: 'Close popover' }).click();
+  await page.getByTestId('profile-button').click();
+  await page.getByRole('button', { name: 'View MH100 screen' }).click();
+  await page.getByRole('button', { name: 'Retake HRA' }).click();
+  await page.getByText('About You').click();
+  await page.getByRole('button', { name: 'Click here to edit Is English' }).click();
+  await page.locator('label').filter({ hasText: 'Yes' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Click here to edit How well' }).click();
+  await page.locator('label').filter({ hasText: 'Very well' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByTestId('hra-close-reviewid').click();
+});
