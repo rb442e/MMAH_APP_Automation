@@ -1,0 +1,9 @@
+{
+    "chat.mcp.serverSampling": {
+        "mmah_app_automation/.vscode/mcp.json: playwright-test": {
+            "allowedModels": [
+                "copilot/claude-sonnet-4.5"
+            ]
+        }
+    }
+}

@@ -18,7 +18,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
   
-    baseURL: 'https://nqa1.myactivehealth.com',
+    baseURL: process.env.BASE_URL ?? 'https://nqa1.myactivehealth.com',
     headless: false,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -37,10 +37,21 @@ export default defineConfig({
   timeout: 300000,
 
   projects: [
+    // --- Authentication setup (runs first) ---
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/,
     },
 
+    // --- Main browser tests (depend on setup) ---
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Reuse the authenticated session saved by the setup project
+        storageState: 'data/.auth/user.json',
+      },
+      dependencies: ['setup'],
+    },
   ],
 });
